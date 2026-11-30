@@ -61,6 +61,25 @@
       transform: translate(2px, 2px);
       box-shadow: 1px 1px 0px #26221e;
     }
+
+    .sketch-box {
+      background: #fffdf9;
+      border: 1.75px solid #26221e;
+      border-radius: 14px 16px 15px 13px;
+      box-shadow: 3px 3.5px 0px rgba(38, 34, 30, 0.2);
+    }
+
+    .sketch-input {
+      background: #faf6ee;
+      border: 1.5px solid #26221e;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .sketch-input:focus {
+      background: #ffffff;
+      box-shadow: 2px 2px 0px #26221e;
+    }
   </style>
 </head>
 <body class="flex flex-col items-center justify-between px-4 py-10">
@@ -81,9 +100,9 @@
     <section class="flex flex-col items-center space-y-3">
       <div class="polaroid-frame w-64">
         <div class="tape-strip"></div>
-        <!-- Upload file 1000241741.png di folder yang sama dengan index.html di GitHub -->
+        <!-- Pastikan file profil.png sudah di-upload ke folder repo GitHub yang sama dengan index.html -->
         <img
-          src="./1000241741.png"
+          src="profil.png"
           alt="FELIZ Studio Portrait"
           class="w-full aspect-square object-cover border border-[#26221e]/30"
         />
@@ -101,7 +120,7 @@
     <!-- LINK BUTTONS -->
     <section class="space-y-3.5 pt-1">
 
-      <!-- Latest Release / Featured -->
+      <!-- Latest Release -->
       <a href="https://youtube.com/@usernamekamu" target="_blank" rel="noopener noreferrer"
          class="sketch-btn flex items-center gap-3.5 px-4 py-3">
         <span class="text-xl leading-none">🎵</span>
@@ -121,7 +140,7 @@
         </div>
       </a>
 
-      <!-- Instagram (IG) -->
+      <!-- Instagram -->
       <a href="https://instagram.com/usernamekamu" target="_blank" rel="noopener noreferrer"
          class="sketch-btn flex items-center gap-3.5 px-4 py-3">
         <span class="text-xl leading-none">📷</span>
@@ -131,7 +150,7 @@
         </div>
       </a>
 
-      <!-- Extra / Gear / Recommendations -->
+      <!-- Gear & Picks -->
       <a href="#featured-link" target="_blank" rel="noopener noreferrer"
          class="sketch-btn flex items-center gap-3.5 px-4 py-3">
         <span class="text-xl leading-none">✦</span>
@@ -143,12 +162,111 @@
 
     </section>
 
+    <!-- VISITOR COMMENTS / GUESTBOOK SECTION -->
+    <section class="pt-4 space-y-3">
+      <div class="text-center">
+        <h2 class="font-hand-title text-3xl font-bold text-[#221e1b]">Leave a Note</h2>
+        <p class="text-xs text-[#5c5349]">drop a message or song request below</p>
+      </div>
+
+      <div class="sketch-box p-4 space-y-3">
+        <form id="commentForm" class="space-y-2.5">
+          <input
+            type="text"
+            id="visitorName"
+            placeholder="Your name..."
+            required
+            maxlength="30"
+            class="sketch-input w-full px-3 py-2 text-base text-[#221e1b] placeholder-[#8c8073]"
+          />
+          <textarea
+            id="visitorMessage"
+            rows="2"
+            placeholder="Write a comment..."
+            required
+            maxlength="200"
+            class="sketch-input w-full px-3 py-2 text-base text-[#221e1b] placeholder-[#8c8073] resize-none"
+          ></textarea>
+          <button
+            type="submit"
+            class="sketch-btn w-full py-2 text-base font-bold text-[#221e1b] cursor-pointer"
+          >
+            Post Note ✎
+          </button>
+        </form>
+
+        <!-- Daftar Komentar -->
+        <div id="commentList" class="pt-2 border-t border-dashed border-[#26221e]/30 space-y-2.5 max-h-60 overflow-y-auto">
+          <!-- Contoh komentar bawaan -->
+          <div class="bg-[#faf6ee] border border-[#26221e]/25 rounded-lg p-2.5">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm text-[#221e1b]">FELIZ</span>
+              <span class="text-xs text-[#7a6f63]">pinned</span>
+            </div>
+            <p class="text-sm text-[#36302a] mt-0.5">Welcome! Feel free to leave your thoughts here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- FOOTER -->
   <footer class="mt-10 text-center text-xs tracking-wider text-[#6e6459]">
     <p>FELIZ • link-in-bio</p>
   </footer>
+
+  <script>
+    const form = document.getElementById('commentForm');
+    const commentList = document.getElementById('commentList');
+    const STORAGE_KEY = 'feliz_guestbook_notes';
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+      }[tag]));
+    }
+
+    function renderSavedComments() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      saved.forEach(item => appendCommentToDOM(item.name, item.message, item.time));
+    }
+
+    function appendCommentToDOM(name, message, time) {
+      const div = document.createElement('div');
+      div.className = 'bg-[#faf6ee] border border-[#26221e]/25 rounded-lg p-2.5';
+      div.innerHTML = `
+        <div class="flex justify-between items-center">
+          <span class="font-bold text-sm text-[#221e1b]">${escapeHTML(name)}</span>
+          <span class="text-xs text-[#7a6f63]">${escapeHTML(time)}</span>
+        </div>
+        <p class="text-sm text-[#36302a] mt-0.5 break-words">${escapeHTML(message)}</p>
+      `;
+      commentList.insertBefore(div, commentList.children[1] || null);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('visitorName');
+      const msgInput = document.getElementById('visitorMessage');
+      const name = nameInput.value.trim();
+      const message = msgInput.value.trim();
+      if (!name || !message) return;
+
+      const now = new Date();
+      const time = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      saved.push({ name, message, time });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+
+      appendCommentToDOM(name, message, time);
+      nameInput.value = '';
+      msgInput.value = '';
+    });
+
+    renderSavedComments();
+  </script>
 
 </body>
 </html>
