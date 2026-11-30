@@ -1,205 +1,154 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Creator Hub — Official Links & Support</title>
+  <title>FELIZ — Music • Link-in-Bio</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #09090b;
-      color: #f4f4f5;
-      background-image: radial-gradient(circle at 50% 0%, #1f1f23 0%, #09090b 65%);
+      font-family: 'Patrick Hand', cursive;
+      background-color: #f3ece0;
+      color: #26221e;
+      background-image:
+        radial-gradient(rgba(38, 34, 30, 0.05) 1px, transparent 0),
+        linear-gradient(180deg, #f7f1e7 0%, #efe6d6 100%);
+      background-size: 24px 24px, 100% 100%;
       min-height: 100vh;
     }
-    .glass-card {
-      background: rgba(24, 24, 27, 0.75);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+    .font-hand-title {
+      font-family: 'Caveat', cursive;
     }
-    .glass-card:hover {
-      background: rgba(39, 39, 42, 0.9);
-      border-color: rgba(255, 255, 255, 0.25);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+
+    .polaroid-frame {
+      background: #fffdf9;
+      padding: 12px 12px 24px 12px;
+      border: 1.5px solid #26221e;
+      box-shadow: 4px 5px 0px rgba(38, 34, 30, 0.18);
+      transform: rotate(-1.5deg);
+      position: relative;
     }
-    .donate-highlight {
-      background: linear-gradient(135deg, rgba(39, 39, 42, 0.9) 0%, rgba(24, 24, 27, 0.95) 100%);
-      border: 1px solid rgba(212, 212, 216, 0.25);
+
+    .tape-strip {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 68px;
+      height: 22px;
+      background: rgba(214, 194, 158, 0.85);
+      border: 1px solid rgba(38, 34, 30, 0.25);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     }
-    .donate-highlight:hover {
-      border-color: #ffffff;
-      box-shadow: 0 0 20px rgba(255, 255, 255, 0.12);
+
+    .sketch-btn {
+      background: #fffdf9;
+      border: 1.75px solid #26221e;
+      border-radius: 14px 18px 13px 17px / 17px 13px 18px 14px;
+      box-shadow: 2.5px 3px 0px #26221e;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .sketch-btn:hover {
+      background: #faf3e6;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4.5px 0px #26221e;
+    }
+
+    .sketch-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #26221e;
     }
   </style>
 </head>
-<body class="flex flex-col items-center justify-between px-4 py-12 selection:bg-zinc-700 selection:text-white">
+<body class="flex flex-col items-center justify-between px-4 py-10">
 
-  <main class="w-full max-w-md mx-auto space-y-8">
-    
-    <!-- PROFILE HEADER -->
-    <header class="text-center space-y-3">
-      <div class="relative w-24 h-24 mx-auto">
-        <!-- Ganti URL gambar di bawah dengan link foto profil/logo kamu -->
-        <img 
-          src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=300&auto=format&fit=crop" 
-          alt="Profile Avatar" 
-          class="w-24 h-24 rounded-full object-cover border-2 border-zinc-700 shadow-2xl mx-auto"
-        />
-        <span class="absolute bottom-1 right-1 w-4 h-4 bg-emerald-500 border-2 border-zinc-950 rounded-full" title="Active"></span>
-      </div>
+  <main class="w-full max-w-sm mx-auto space-y-6">
 
-      <div>
-        <!-- Ganti Nama Channel / Brand di sini -->
-        <h1 class="text-2xl font-bold tracking-wider uppercase text-white">Feliz</h1>
-        <p class="text-xs tracking-widest uppercase text-zinc-400 mt-1">Music • Visuals • Digital Creator</p>
-      </div>
-
-      <p class="text-sm text-zinc-400 max-w-xs mx-auto leading-relaxed">
-        Thanks for stopping by. Support independent work here and listen to the latest releases.
+    <!-- HEADER TITLE -->
+    <header class="text-center space-y-1">
+      <h1 class="font-hand-title text-5xl font-bold tracking-wide text-[#221e1b]">
+        FELIZ
+      </h1>
+      <p class="text-sm tracking-wider text-[#5c5349]">
+        music • visuals • link-in-bio
       </p>
     </header>
 
-    <!-- SUPPORT & DONATE SECTION (PRIORITAS UTAMA) -->
-    <section class="space-y-3">
-      <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-500 px-1">Support & Donate</h2>
-      
-      <!-- Saweria -->
-      <a href="https://saweria.co/usernamekamu" target="_blank" rel="noopener noreferrer" 
-         class="glass-card donate-highlight flex items-center justify-between p-4 rounded-2xl group">
-        <div class="flex items-center space-x-3.5">
-          <div class="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center border border-zinc-700 text-zinc-200 group-hover:text-white">
-            <!-- Icon Heart / Donate -->
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-semibold text-sm text-white">Traktir Kopi via Saweria</h3>
-            <p class="text-xs text-zinc-400">Dukung via QRIS, GoPay, OVO, DANA</p>
-          </div>
-        </div>
-        <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white text-zinc-950 group-hover:bg-zinc-200 transition">
-          Donate
-        </span>
-      </a>
+    <!-- POLAROID PHOTO -->
+    <section class="flex flex-col items-center space-y-3">
+      <div class="polaroid-frame w-64">
+        <div class="tape-strip"></div>
+        <!-- Upload file 1000241741.png di folder yang sama dengan index.html di GitHub -->
+        <img
+          src="./1000241741.png"
+          alt="FELIZ Studio Portrait"
+          class="w-full aspect-square object-cover border border-[#26221e]/30"
+        />
+      </div>
 
-      <!-- Ko-fi / International Support -->
-      <a href="https://ko-fi.com/usernamekamu" target="_blank" rel="noopener noreferrer" 
-         class="glass-card flex items-center justify-between p-4 rounded-2xl group">
-        <div class="flex items-center space-x-3.5">
-          <div class="w-10 h-10 rounded-xl bg-zinc-900 flex items-center justify-center border border-zinc-800 text-zinc-300 group-hover:text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-semibold text-sm text-zinc-100">Support on Ko-fi</h3>
-            <p class="text-xs text-zinc-500">International support (PayPal / Card)</p>
-          </div>
-        </div>
-        <svg class="w-4 h-4 text-zinc-500 group-hover:text-white transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-        </svg>
-      </a>
+      <p class="text-sm tracking-wide text-[#4a423a]">
+        music • visuals • independent releases
+      </p>
+
+      <p class="text-center text-base leading-snug text-[#36302a] px-2">
+        Thanks for stopping by. Support independent work here and listen to the latest releases.
+      </p>
     </section>
 
-    <!-- LATEST CONTENT / MUSIC SECTION -->
-    <section class="space-y-3">
-      <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-500 px-1">Featured & Channels</h2>
+    <!-- LINK BUTTONS -->
+    <section class="space-y-3.5 pt-1">
 
-      <!-- YouTube Main -->
-      <a href="https://youtube.com/@felizmusicstyle?si=rD91L1z2UW5NxeC-" target="_blank" rel="noopener noreferrer" 
-         class="glass-card flex items-center justify-between p-4 rounded-2xl group">
-        <div class="flex items-center space-x-3.5">
-          <div class="w-10 h-10 rounded-xl bg-zinc-900 flex items-center justify-center border border-zinc-800 text-zinc-300 group-hover:text-white">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-semibold text-sm text-zinc-100">Official YouTube Channel</h3>
-            <p class="text-xs text-zinc-500">Full tracks, visualizers & shorts</p>
-          </div>
+      <!-- Latest Release / Featured -->
+      <a href="https://youtube.com/@usernamekamu" target="_blank" rel="noopener noreferrer"
+         class="sketch-btn flex items-center gap-3.5 px-4 py-3">
+        <span class="text-xl leading-none">🎵</span>
+        <div class="text-left">
+          <div class="text-lg font-bold leading-tight text-[#221e1b]">Listen — Latest Release</div>
+          <div class="text-sm leading-tight text-[#5c5349]">stream full track &amp; visualizer</div>
         </div>
-        <svg class="w-4 h-4 text-zinc-500 group-hover:text-white transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-        </svg>
       </a>
 
-      <!-- TikTok / Social -->
-      <a href="https://tiktok.com/@usernamekamu" target="_blank" rel="noopener noreferrer" 
-         class="glass-card flex items-center justify-between p-4 rounded-2xl group">
-        <div class="flex items-center space-x-3.5">
-          <div class="w-10 h-10 rounded-xl bg-zinc-900 flex items-center justify-center border border-zinc-800 text-zinc-300 group-hover:text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-semibold text-sm text-zinc-100">TikTok & Short Clips</h3>
-            <p class="text-xs text-zinc-500">Behind the scenes & snippets</p>
-          </div>
+      <!-- YouTube -->
+      <a href="https://youtube.com/@usernamekamu" target="_blank" rel="noopener noreferrer"
+         class="sketch-btn flex items-center gap-3.5 px-4 py-3">
+        <span class="text-xl leading-none">▶</span>
+        <div class="text-left">
+          <div class="text-lg font-bold leading-tight text-[#221e1b]">YouTube</div>
+          <div class="text-sm leading-tight text-[#5c5349]">official music videos &amp; shorts</div>
         </div>
-        <svg class="w-4 h-4 text-zinc-500 group-hover:text-white transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-        </svg>
       </a>
 
-      <!-- Affiliate / Store / Request -->
-      <a href="#link-lainnya" target="_blank" rel="noopener noreferrer" 
-         class="glass-card flex items-center justify-between p-4 rounded-2xl group">
-        <div class="flex items-center space-x-3.5">
-          <div class="w-10 h-10 rounded-xl bg-zinc-900 flex items-center justify-center border border-zinc-800 text-zinc-300 group-hover:text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-semibold text-sm text-zinc-100">Gear & Rekomendasi Produk</h3>
-            <p class="text-xs text-zinc-500">Cek perlengkapan yang dipakai</p>
-          </div>
+      <!-- Instagram (IG) -->
+      <a href="https://instagram.com/usernamekamu" target="_blank" rel="noopener noreferrer"
+         class="sketch-btn flex items-center gap-3.5 px-4 py-3">
+        <span class="text-xl leading-none">📷</span>
+        <div class="text-left">
+          <div class="text-lg font-bold leading-tight text-[#221e1b]">Instagram</div>
+          <div class="text-sm leading-tight text-[#5c5349]">updates, clips &amp; daily moments</div>
         </div>
-        <svg class="w-4 h-4 text-zinc-500 group-hover:text-white transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-        </svg>
       </a>
-    </section>
 
-    <!-- COPY EMAIL / BUSINESS INQUIRY -->
-    <section class="pt-2">
-      <button onclick="copyEmail()" id="copyBtn"
-        class="w-full py-3 px-4 rounded-xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 text-xs font-medium text-zinc-400 hover:text-white transition flex items-center justify-center space-x-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-        </svg>
-        <span id="copyText">Business & Collab: Copy Email</span>
-      </button>
+      <!-- Extra / Gear / Recommendations -->
+      <a href="#featured-link" target="_blank" rel="noopener noreferrer"
+         class="sketch-btn flex items-center gap-3.5 px-4 py-3">
+        <span class="text-xl leading-none">✦</span>
+        <div class="text-left">
+          <div class="text-lg font-bold leading-tight text-[#221e1b]">Gear &amp; Picks</div>
+          <div class="text-sm leading-tight text-[#5c5349]">tools &amp; recommended items</div>
+        </div>
+      </a>
+
     </section>
 
   </main>
 
   <!-- FOOTER -->
-  <footer class="mt-12 text-center text-xs text-zinc-600">
-    <p>&copy; 2026 All Rights Reserved.</p>
+  <footer class="mt-10 text-center text-xs tracking-wider text-[#6e6459]">
+    <p>FELIZ • link-in-bio</p>
   </footer>
-
-  <script>
-    function copyEmail() {
-      // Ganti dengan email bisnis kamu
-      const email = "emailkamu@gmail.com";
-      navigator.clipboard.writeText(email).then(() => {
-        const btnText = document.getElementById("copyText");
-        btnText.innerText = "Email Tersalin: " + email;
-        setTimeout(() => {
-          btnText.innerText = "Business & Collab: Copy Email";
-        }, 2500);
-      });
-    }
-  </script>
 
 </body>
 </html>
